@@ -1,0 +1,36 @@
+# 4DGS Sprint 1 — Training Configuration
+
+data:
+  session_dir: "data/processed"
+  image_height: 720
+  image_width: 1280
+
+gaussian_init:
+  num_random_fill: 5000
+  init_scale: 0.01
+  init_opacity: 0.8
+
+hexplane:
+  resolution: 128
+  t_resolution: 64
+  feature_dim: 32
+
+mlp_deformation:
+  hidden_dim: 64
+
+training:
+  num_iterations: 30000
+  learning_rate: 1.0e-3
+  densification_interval: 100
+  opacity_reset_interval: 3000
+  densify_from_iter: 500
+  densify_until_iter: 15000
+
+loss:
+  lambda_rgb: 1.0
+  lambda_depth: 0.1   # LiDAR depth supervision weight
+
+logging:
+  log_interval: 100
+  save_interval: 1000
+  output_dir: "outputs/checkpoints"

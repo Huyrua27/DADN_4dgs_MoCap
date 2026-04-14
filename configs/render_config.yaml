@@ -1,0 +1,16 @@
+# 4DGS Sprint 1 — Renderer Configuration
+
+renderer:
+  image_height: 720
+  image_width: 1280
+  sh_degree: 3
+  fps_target: 80          # must exceed 80 FPS
+
+evaluation:
+  metrics: ["psnr", "ssim", "lpips", "chamfer"]
+  output_dir: "outputs/eval"
+  save_renders: true
+
+demo:
+  orbit_frames: 120       # number of frames for 360° orbit demo
+  output_video: "outputs/demo.mp4"
